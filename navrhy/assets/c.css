@@ -1,0 +1,56 @@
+/* Návrh C – Den: tmavý úvod s fotkou, zbytek světlý a vzdušný. */
+
+:root {
+  --ink: #14171A;
+  --bg: #FFFFFF; --bg2: #F1F3F5; --text: #1B1F23; --muted: #5C6670;
+  --line: #D9DEE3; --line-strong: #AAB3BC; --field: #FFFFFF;
+  --accent: #ED6F13; --accent-text: #14171A;
+  --font: "Figtree", system-ui, sans-serif; --font-h: "Figtree", system-ui, sans-serif;
+  --radius: 10px; --h2: clamp(1.875rem, 4vw, 2.875rem);
+  color-scheme: light;
+}
+
+h1, h2 { font-weight: 800; letter-spacing: -.025em; }
+h3 { font-weight: 700; letter-spacing: -.01em; }
+
+.hlava { background: var(--ink); color: #fff; }
+
+/* úvod: text vlevo, fotka vpravo se zkosením jako oranžový pruh v logu */
+.uvod--deleny { display: grid; background: var(--ink); color: #fff; }
+.uvod__text { display: flex; align-items: center; padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 48px) clamp(48px, 7vw, 96px); }
+.uvod__text > div { max-width: 560px; margin-left: auto; width: 100%; }
+.uvod--deleny h1 { font-size: clamp(2.25rem, 5.4vw, 4.25rem); line-height: 1.04; }
+.uvod__slogan { position: relative; margin-top: 24px; padding-top: 24px; font-size: 1.25rem; color: #C9CED3; }
+.uvod__slogan::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 84px; height: 12px;
+  background: var(--accent); clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+}
+.uvod__akce { margin-top: 32px; }
+.uvod__foto { min-height: 260px; }
+.uvod__foto img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .uvod--deleny { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); min-height: min(78svh, 720px); }
+  .uvod__foto { clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%); margin-left: -6%; }
+}
+
+.o-nas { background: var(--bg); }
+
+/* oblasti v mřížce se společnými linkami */
+.sluzby { background: var(--bg2); }
+.mrizka { display: grid; margin-top: clamp(28px, 4vw, 48px); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.mrizka li { position: relative; padding: clamp(24px, 3vw, 36px); padding-top: clamp(48px, 5vw, 60px); border-bottom: 1px solid var(--line); }
+.mrizka li::before {
+  content: ""; position: absolute; left: clamp(24px, 3vw, 36px); top: clamp(24px, 3vw, 32px); width: 40px; height: 9px;
+  background: var(--accent); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
+.mrizka h3 { font-size: 1.3125rem; line-height: 1.25; }
+.mrizka p { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+@media (min-width: 640px) { .mrizka { grid-template-columns: 1fr 1fr; } .mrizka li { border-right: 1px solid var(--line); } }
+@media (min-width: 1040px) { .mrizka { grid-template-columns: repeat(3, 1fr); } }
+
+.svj .formular { padding: clamp(20px, 3vw, 36px); background: var(--bg2); border-radius: var(--radius); }
+.pristup { background: var(--bg2); }
+
+/* závěr se vrací do tmavé */
+.kontakt { --bg: #14171A; --text: #FFFFFF; --muted: #AEB6BE; --line: #2E343A; --line-strong: #4A525A; --field: #1C2025; background: var(--ink); color: #fff; }
+.pata { background: var(--ink); --text: #fff; --muted: #AEB6BE; border-top-color: #2E343A; }

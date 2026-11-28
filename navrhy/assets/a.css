@@ -1,0 +1,52 @@
+/* Návrh A – Rám: bez fotek, široké písmo jako v logu, rohový rám a oranžový zkosený pruh. */
+
+:root {
+  --bg: #17191C; --bg2: #202328; --text: #F1EFEA; --muted: #A3A8AF;
+  --line: #363A41; --line-strong: #4A4F57; --field: #1C1F23;
+  --accent: #ED6F13; --accent-text: #111;
+  --font: "Archivo", system-ui, sans-serif; --font-h: "Archivo", system-ui, sans-serif;
+  --radius: 0; --h2: clamp(1.5rem, 3.4vw, 2.5rem);
+  color-scheme: dark;
+}
+
+h1, h2, h3 { font-stretch: 125%; font-weight: 700; text-transform: uppercase; letter-spacing: -.005em; }
+.tl { font-stretch: 112%; text-transform: uppercase; font-size: .875rem; letter-spacing: .04em; }
+.hlava { border-bottom: 1px solid var(--line); }
+
+/* úvod v rámu z loga */
+.uvod--ram { padding-block: clamp(40px, 7vw, 96px) clamp(56px, 8vw, 112px); }
+.ram {
+  --sila: clamp(12px, 2.2vw, 30px);
+  position: relative;
+  padding: calc(var(--sila) + clamp(28px, 6vw, 88px)) 0 clamp(56px, 8vw, 104px) calc(var(--sila) + clamp(20px, 5vw, 72px));
+}
+.ram::before {
+  content: ""; position: absolute; left: 0; top: 0; width: min(46%, 520px); bottom: calc(var(--sila) * 1.6);
+  border-top: var(--sila) solid var(--text); border-left: var(--sila) solid var(--text);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, calc(var(--sila) * 1.9) 100%, calc(var(--sila) * .9) calc(100% + 1px), 0 calc(100% - var(--sila)));
+}
+.ram::after {
+  content: ""; position: absolute; left: calc(var(--sila) * .15); bottom: 0; width: min(30%, 300px); height: var(--sila);
+  background: var(--accent); clip-path: polygon(calc(var(--sila) * 1.1) 0, 100% 0, 100% 100%, 0 100%);
+}
+.uvod--ram h1 { font-size: clamp(1.75rem, 7.6vw, 5.75rem); line-height: 1; font-weight: 800; }
+.uvod--ram h1 span { display: block; }
+.uvod__slogan { margin-top: clamp(20px, 3vw, 36px); font-size: clamp(1.0625rem, 2vw, 1.375rem); color: var(--muted); }
+.uvod__akce { margin-top: clamp(28px, 4vw, 48px); }
+
+.pas { font: 700 clamp(1.25rem, 3vw, 2rem)/1 var(--font-h); font-stretch: 125%; text-transform: uppercase; color: var(--muted); }
+
+/* oblasti jako řádky */
+.sluzby { background: var(--bg2); }
+.radky { margin-top: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--line-strong); }
+.radky li { display: grid; gap: 14px; padding-block: clamp(24px, 3.4vw, 40px); border-top: 1px solid var(--line-strong); }
+.radky h3 { position: relative; padding-left: 46px; font-size: clamp(1.0625rem, 1.8vw, 1.3125rem); line-height: 1.25; }
+.radky h3::before {
+  content: ""; position: absolute; left: 0; top: .35em; width: 30px; height: 10px;
+  background: var(--accent); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
+}
+.radky .text { color: var(--muted); }
+@media (min-width: 900px) { .radky li { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; } }
+
+.svj .formular, .kontakt .formular { padding: clamp(20px, 3vw, 36px); background: var(--bg2); border-top: 6px solid var(--text); }
+.kontakt { background: #101214; }

@@ -1,0 +1,26 @@
+/* Přehled čtyř návrhů – pracovní stránka, není součást webu. */
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #ECEEF0; color: #16191C; font: 400 1.0625rem/1.55 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 32px) 80px; }
+.logo { width: min(280px, 70%); height: auto; }
+h1 { margin: 32px 0 0; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
+h2 { margin: 56px 0 0; font-size: 1.25rem; }
+.perex { margin: 14px 0 0; max-width: 40em; color: #4B5560; }
+:focus-visible { outline: 3px solid #ED6F13; outline-offset: 3px; }
+
+.navrhy { margin: 36px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.navrh { display: grid; grid-template-columns: auto 1fr; gap: 16px 20px; padding: clamp(16px, 3vw, 26px); background: #fff; border: 1.5px solid #16191C; color: inherit; text-decoration: none; }
+.navrh:hover { box-shadow: 6px 6px 0 #ED6F13; }
+.navrh__pismeno { font-size: 2.5rem; font-weight: 800; line-height: 1; min-width: 1.1em; }
+.navrh__telo { display: grid; gap: 10px; min-width: 0; }
+.navrh__nazev { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.navrh__popis { color: #4B5560; }
+.navrh__ukazka { display: block; padding: 22px 18px; font-size: clamp(1.125rem, 3.6vw, 1.625rem); line-height: 1.15; overflow: hidden; }
+.navrh__pismo { font-size: .9375rem; color: #4B5560; }
+.navrh__paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; font-size: .8125rem; line-height: 1.35; color: #4B5560; }
+.navrh__paleta i { display: block; height: 34px; margin-bottom: 6px; border: 1px solid #16191C33; }
+.navrh__paleta code { font: inherit; color: #16191C; }
+
+.pozn { margin: 12px 0 0; padding-left: 1.2em; color: #4B5560; }
+.pozn li { margin-top: 6px; }

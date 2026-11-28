@@ -1,0 +1,50 @@
+/* Návrh D – Klid: teplá čerň, tenké písmo, hodně místa. Rozcestník oblastí je hned v úvodu. */
+
+:root {
+  --bg: #151413; --bg2: #1D1B19; --text: #E6DFD3; --muted: #958D82;
+  --line: #34302B; --line-strong: #4D473F; --field: #1A1816;
+  --accent: #ED6F13; --accent-text: #151413;
+  --font: "Hanken Grotesk", system-ui, sans-serif; --font-h: "Hanken Grotesk", system-ui, sans-serif;
+  --radius: 0; --max: 1080px; --h2: clamp(2rem, 4.6vw, 3.25rem);
+  color-scheme: dark;
+}
+
+h1, h2 { font-weight: 300; letter-spacing: -.028em; }
+h3 { font-weight: 400; letter-spacing: -.015em; }
+.tl { font-weight: 500; border-width: 1px; }
+.menu a, .hlava__tel { font-weight: 400; }
+.vyrazne { font-size: 1.5rem; font-weight: 300; line-height: 1.4; }
+
+/* úvod: heslo, pod ním rovnou rozcestník */
+.uvod--klid { padding-block: clamp(56px, 11vw, 150px) clamp(48px, 7vw, 88px); }
+.uvod--klid h1 { font-size: clamp(2.5rem, 8.4vw, 6.75rem); line-height: 1.02; }
+.uvod--klid h1 span { display: block; }
+.uvod__slogan { margin-top: clamp(24px, 3vw, 40px); font-size: clamp(1.125rem, 2vw, 1.375rem); color: var(--muted); }
+.rozcestnik { display: grid; margin-top: clamp(56px, 9vw, 120px); border-top: 1px solid var(--line-strong); }
+.rozcestnik a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 18px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 1.125rem;
+}
+.rozcestnik a::after { content: ""; flex: none; width: 26px; height: 7px; background: var(--line-strong); clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%); }
+.rozcestnik a:hover::after, .rozcestnik a:focus-visible::after { background: var(--accent); }
+@media (min-width: 720px) { .rozcestnik { grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+@media (min-width: 1040px) { .rozcestnik { grid-template-columns: repeat(3, 1fr); } }
+
+.o-nas { border-top: 1px solid var(--line); }
+
+/* oblasti: rozbalovací řádky, otevřený je vždy jeden */
+.rozbal { margin-top: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--line-strong); }
+.rozbal details { border-top: 1px solid var(--line-strong); }
+.rozbal summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: clamp(20px, 3vw, 30px) 0; cursor: pointer; list-style: none; }
+.rozbal summary::-webkit-details-marker { display: none; }
+.rozbal summary::after { content: "+"; flex: none; font-size: 1.75rem; font-weight: 300; line-height: 1; color: var(--muted); }
+.rozbal details[open] summary::after { content: "–"; color: var(--accent); }
+.rozbal h3 { font-size: clamp(1.375rem, 3.2vw, 2.125rem); line-height: 1.15; }
+.rozbal summary:hover h3 { color: #fff; }
+.rozbal .text { padding-bottom: clamp(24px, 3vw, 36px); color: var(--muted); }
+
+.svj, .oblast { background: var(--bg2); }
+.formular h3 { font-size: 1.625rem; }
+.formular input, .formular textarea { border-width: 0 0 1px; padding-inline: 0; background: none; }
+.formular input:focus-visible, .formular textarea:focus-visible { outline: none; border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+.kontakty a { font-weight: 400; }
