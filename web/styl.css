@@ -19,6 +19,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem
 
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 4px; }
+a, button, input, textarea { touch-action: manipulation; -webkit-tap-highlight-color: #ED6F1333; }
 h1, h2, h3 { margin: 0; font-family: var(--font-h); font-weight: 600; text-transform: uppercase; letter-spacing: .005em; line-height: 1; text-wrap: balance; }
 p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -114,6 +115,7 @@ ul, ol { padding: 0; list-style: none; }
 
 .pas { overflow: hidden; white-space: nowrap; border-block: 1px solid var(--line); padding-block: 18px; font: 500 clamp(1.5rem, 3.4vw, 2.25rem)/1 var(--font-h); text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
 .pas__beh { display: inline-flex; animation: pas 60s linear infinite; }
+.pas:hover .pas__beh { animation-play-state: paused; }
 .pas__skupina { display: inline-flex; }
 .pas__skupina span { display: inline-flex; align-items: center; }
 .pas__skupina span::after { width: 34px; height: 10px; margin-inline: 34px; }

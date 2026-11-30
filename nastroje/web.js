@@ -18,6 +18,7 @@ const SLOGAN = 'Jedna společnost. Široké možnosti.';
 const TEL = '+420 000 000 000';
 const MAIL = 'info@seiwill.cz';
 const telHref = 'tel:' + TEL.replace(/\s/g, '');
+const TEL_HTML = TEL.replace(/ /g, '&nbsp;');
 
 const O_NAS = [
   'SEIWILL INDUSTRIES je společnost zaměřená na poskytování širokého spektra služeb pro firmy, podnikatele, vlastníky nemovitostí i soukromé zákazníky.',
@@ -217,7 +218,7 @@ function hlava() {
 <header class="hlava"><div class="obal hlava__in">
   <a class="logo" href="#top"><img src="assets/logo-svetle.png" alt="SEIWILL INDUSTRIES" width="1200" height="400"></a>
   <nav class="menu" aria-label="Hlavní"><a href="#sluzby">Služby</a><a href="#svj">Pro SVJ</a><a href="#oblast">Kde působíme</a><a href="#kontakt">Kontakt</a></nav>
-  <a class="hlava__tel" href="${telHref}">${TEL}</a>
+  <a class="hlava__tel" href="${telHref}">${TEL_HTML}</a>
 </div></header>`;
 }
 
@@ -230,7 +231,7 @@ function uvod() {
   return `<section class="kino" aria-roledescription="carousel" aria-label="Úvod">
   <div class="kino__pas">${snimky.map(([id, alt, text], i) => `
     <div class="kino__snimek" role="group" aria-label="Snímek ${i + 1} ze ${snimky.length}">
-      <img src="${foto(id, 1800)}" alt="${alt}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
+      <img src="${foto(id, 1800)}" alt="${alt}" width="1800" height="1200" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>
       <div class="obal">${i ? `<p class="kino__text">${text}</p>` : `<h1 class="kino__text">${text}</h1>`}</div>
     </div>`).join('')}
   </div>
@@ -253,7 +254,7 @@ function pas() {
 function dlazdice() {
   return `<ul class="dlazdice">${OBLASTI.map((o) => `
     <li><a href="#${o.id}">
-      <img src="${foto(o.foto, 1100)}" alt="" loading="lazy">
+      <img src="${foto(o.foto, 1100)}" alt="" width="1100" height="733" loading="lazy">
       ${o.stitek ? `<span class="dlazdice__stitek">${o.stitek}</span>` : ''}
       <span class="dlazdice__telo">
         <span class="dlazdice__nazev">${o.nazev}</span>
@@ -276,7 +277,7 @@ function seznam(polozky) {
 function detaily() {
   return OBLASTI.map((o) => `
   <article class="detail" id="${o.id}" aria-labelledby="${o.id}-h">
-    <figure class="detail__foto"><img src="${foto(o.foto, 1100)}" alt="${o.alt}" loading="lazy"></figure>
+    <figure class="detail__foto"><img src="${foto(o.foto, 1100)}" alt="${o.alt}" width="1100" height="733" loading="lazy"></figure>
     <div class="detail__text">
       <h3 id="${o.id}-h">${o.titul}</h3>
       ${o.uvod.map((p) => `<p>${p}</p>`).join('')}
@@ -295,10 +296,12 @@ function stranka() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1216">
 <title>SEIWILL INDUSTRIES – služby, správa, technická řešení</title>
 <meta name="description" content="${SLOGAN} Správa nemovitostí, technické a provozní služby, administrativa, služby pro domácnosti, polygrafie, Pilates studio a kurzy první pomoci.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="styl.css">
 </head>
@@ -333,7 +336,7 @@ ${pas()}
     <p>Bydlíte v domě, o který se staráme? Napište, co nefunguje.</p>
     <label>Adresa domu<input type="text" name="adresa" autocomplete="street-address"></label>
     <label>Co je potřeba opravit<textarea name="zavada" rows="3"></textarea></label>
-    <label>Telefon nebo e-mail<input type="text" name="kontakt"></label>
+    <label>Telefon nebo e-mail<input type="text" name="kontakt" autocomplete="off" spellcheck="false"></label>
     <button class="tl tl--hlavni" type="submit">Odeslat hlášení</button>
     <p class="formular__stav" role="status"></p>
   </form>
@@ -360,15 +363,15 @@ ${pas()}
     <h2>Máte zájem o spolupráci?</h2>
     ${KONTAKT.map((p) => `<p>${p}</p>`).join('')}
     <ul class="kontakty">
-      <li><span>Telefon</span><a href="${telHref}">${TEL}</a></li>
-      <li><span>WhatsApp</span><a href="#kontakt">${TEL}</a></li>
+      <li><span>Telefon</span><a href="${telHref}">${TEL_HTML}</a></li>
+      <li><span>WhatsApp</span><a href="#kontakt">${TEL_HTML}</a></li>
       <li><span>E-mail</span><a href="mailto:${MAIL}">${MAIL}</a></li>
     </ul>
   </div>
   <form class="formular" novalidate>
     <h3>Napište nám</h3>
     <label>Jméno<input type="text" name="jmeno" autocomplete="name"></label>
-    <label>Telefon nebo e-mail<input type="text" name="kontakt"></label>
+    <label>Telefon nebo e-mail<input type="text" name="kontakt" autocomplete="off" spellcheck="false"></label>
     <label>Zpráva<textarea name="zprava" rows="4"></textarea></label>
     <button class="tl tl--hlavni" type="submit">Odeslat zprávu</button>
     <p class="formular__stav" role="status"></p>
@@ -390,5 +393,12 @@ ${pas()}
 
 fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 fs.copyFileSync(path.resolve(__dirname, '..', 'navrhy', 'assets', 'logo-svetle.png'), path.join(OUT, 'assets', 'logo-svetle.png'));
-fs.writeFileSync(path.join(OUT, 'index.html'), stranka());
+/* Jednopísmenné předložky a spojky (a, i, k, o, s, u, v, z) se vážou na další slovo pevnou mezerou. */
+function pevneMezery(html) {
+  const vzor = /(^|[\s>(„]|&nbsp;)([aikosuvzAIKOSUVZ]) (?=\S)/g;
+  return html.replace(vzor, '$1$2&nbsp;').replace(vzor, '$1$2&nbsp;')
+    .replace(/(květnu|květen) 2027/g, '$1&nbsp;2027').replace(/linky 155/g, 'linky&nbsp;155');
+}
+
+fs.writeFileSync(path.join(OUT, 'index.html'), pevneMezery(stranka()));
 console.log('Hotovo: web/index.html');

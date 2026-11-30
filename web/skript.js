@@ -31,6 +31,8 @@
       b.addEventListener('click', function () { stop(); posun(Number(b.dataset.posun)); });
     });
     pas.addEventListener('pointerdown', stop);
+    /* Jakmile do úvodu vstoupí klávesnice, snímky se přestanou samy střídat. */
+    document.querySelector('.kino').addEventListener('focusin', stop);
     pas.addEventListener('scroll', function () {
       var i = aktualni();
       carky.forEach(function (c, j) { c.classList.toggle('je-tu', i === j); });
