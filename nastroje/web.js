@@ -15,7 +15,8 @@ const foto = (id, w) => `https://images.unsplash.com/${id}?auto=format&fit=crop&
 
 const HESLO = 'Služby. Správa. Technická řešení.';
 const SLOGAN = 'Jedna společnost. Široké možnosti.';
-const TEL = '+420 000 000 000';
+const TEL = '+420 774 651 821';
+const ICO = '30326940';
 const MAIL = 'info@seiwill.cz';
 const telHref = 'tel:' + TEL.replace(/\s/g, '');
 const TEL_HTML = TEL.replace(/ /g, '&nbsp;');
@@ -405,7 +406,7 @@ ${pas()}
     ${KONTAKT.map((p) => `<p>${p}</p>`).join('')}
     <ul class="kontakty">
       <li><span>Telefon</span><a href="${telHref}">${TEL_HTML}</a></li>
-      <li><span>WhatsApp</span><a href="#kontakt">${TEL_HTML}</a></li>
+      <li><span>WhatsApp</span><a href="https://wa.me/${TEL.replace(/\D/g, '')}">${TEL_HTML}</a></li>
       <li><span>E-mail</span><a href="mailto:${MAIL}">${MAIL}</a></li>
     </ul>
   </div>
@@ -423,7 +424,7 @@ ${pas()}
 <footer class="pata"><div class="obal pata__in">
   <img src="assets/logo-svetle.png" alt="" width="1200" height="400">
   <p><strong>SEIWILL INDUSTRIES s.r.o.</strong><br>${SLOGAN}</p>
-  <p>Sídlo: Kopřivnice<br>IČO doplníme po založení společnosti.</p>
+  <p>Sídlo: Kopřivnice<br>IČO: ${ICO}<br>Tel.: <a href="${telHref}">${TEL_HTML}</a></p>
   <p class="pata__profily"><a href="#top">Google Mapy</a><a href="#top">Firmy.cz</a><a href="#top">Instagram</a></p>
 </div></footer>
 <script src="skript.js"></script>
