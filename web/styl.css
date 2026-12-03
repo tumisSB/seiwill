@@ -3,7 +3,7 @@
 :root {
   --bg: #0C1216; --bg2: #131C22; --text: #E9EEF1; --soft: #C4D0D8; --muted: #8FA3B1;
   --line: #25323B; --line-strong: #3A4B57; --field: #101920;
-  --accent: #ED6F13; --accent-text: #0C1216;
+  --accent: #ED6F13; --accent-text: #0C1216; --reflex: #C8F52A;
   --font: "Barlow", system-ui, sans-serif; --font-h: "Barlow Condensed", "Arial Narrow", sans-serif;
   --radius: 2px; --hlava: 88px;
   color-scheme: dark;
@@ -20,7 +20,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 400 1.0625rem
 img { display: block; max-width: 100%; }
 a { color: inherit; text-underline-offset: 4px; }
 a, button, input, textarea { touch-action: manipulation; -webkit-tap-highlight-color: #ED6F1333; }
-h1, h2, h3 { margin: 0; font-family: var(--font-h); font-weight: 600; text-transform: uppercase; letter-spacing: .005em; line-height: 1; text-wrap: balance; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-h); font-weight: 600; text-transform: uppercase; letter-spacing: .005em; line-height: 1; text-wrap: balance; }
 p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
@@ -42,6 +42,9 @@ ul, ol { padding: 0; list-style: none; }
   content: ""; display: inline-block; flex: none; background: var(--accent);
   clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%);
 }
+
+/* slovo „dotace“: reflexní zelená */
+.dotace { background: none; color: var(--reflex); }
 
 .preskocit { position: absolute; left: 12px; top: -80px; z-index: 40; padding: 10px 16px; background: var(--accent); color: var(--accent-text); font-weight: 600; }
 .preskocit:focus { top: 12px; }
@@ -141,14 +144,28 @@ ul, ol { padding: 0; list-style: none; }
 .dlazdice a:focus-visible { outline-offset: -3px; }
 @media (min-width: 640px) {
   .dlazdice { grid-template-columns: 1fr 1fr; }
-  .dlazdice li:first-child { grid-column: span 2; }
+  .dlazdice li:nth-child(-n+2) { grid-column: span 2; }
 }
 @media (min-width: 1040px) {
   .dlazdice { grid-template-columns: repeat(6, 1fr); }
-  .dlazdice li, .dlazdice li:first-child { grid-column: span 2; }
-  .dlazdice li:nth-child(n+4) { grid-column: span 3; }
+  .dlazdice li:nth-child(n+2) { grid-column: span 2; }
+  .dlazdice li:nth-child(n+5) { grid-column: span 3; }
+  .dlazdice li:first-child { grid-column: 1 / -1; }
   .dlazdice a { min-height: 470px; }
-  .dlazdice li:nth-child(n+4) a { min-height: 400px; }
+  .dlazdice li:nth-child(n+5) a { min-height: 400px; }
+}
+
+/* hlavní nabídka: hotová grafika se ukazuje celá, text stojí vedle ní */
+.dlazdice .dlazdice__hlavni a { display: grid; align-items: stretch; min-height: 0; background: var(--bg2); }
+.dlazdice .dlazdice__hlavni a::after { content: none; }
+.dlazdice .dlazdice__hlavni img { position: static; z-index: auto; height: auto; aspect-ratio: 1672 / 941; filter: none; }
+.dlazdice .dlazdice__hlavni a:hover img, .dlazdice .dlazdice__hlavni a:focus-visible img { transform: none; }
+.dlazdice .dlazdice__hlavni .dlazdice__telo { align-self: center; margin: 24px 0; }
+.dlazdice .dlazdice__hlavni .dlazdice__nazev { font-size: clamp(1.875rem, 3vw, 2.5rem); }
+.dlazdice .dlazdice__hlavni .dlazdice__text { font-size: 1rem; }
+@media (min-width: 1040px) {
+  .dlazdice .dlazdice__hlavni a { grid-template-columns: minmax(0, 13fr) minmax(0, 7fr); }
+  .dlazdice .dlazdice__hlavni .dlazdice__telo { margin: 32px 28px 32px 32px; padding-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .dlazdice img, .dlazdice__vic b { transition: none; } .dlazdice a:hover img { transform: none; } }
 
@@ -180,8 +197,19 @@ ul, ol { padding: 0; list-style: none; }
 .zpet:hover { color: #fff; }
 .zpet b { font-weight: 400; color: var(--accent); }
 
+/* hlavní nabídka: grafika přes celou šířku, pod ní dva sloupce */
+.detail--siroky h3, .detail--siroky .detail__grafika { grid-column: 1 / -1; }
+.detail__grafika { overflow: hidden; border-radius: var(--radius); }
+.detail__grafika img { width: 100%; height: auto; }
+.detail--siroky .detail__text > p:first-child { margin-top: 0; font-size: 1.1875rem; line-height: 1.55; color: #fff; }
+.detail__dalsi h4 { font-size: 1.75rem; }
+.detail__dalsi h4 + p { margin-top: 1em; font-size: 1.0625rem; color: var(--soft); }
+.detail__dalsi { padding: 4px 0 4px clamp(20px, 3vw, 32px); border-left: 4px solid var(--reflex); }
+
 @media (min-width: 900px) {
   .detail { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+  .detail.detail--siroky { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .detail--siroky .detail__grafika { margin-bottom: 20px; }
   .detail__foto { position: sticky; top: calc(var(--hlava) + 24px); aspect-ratio: 4 / 5; max-height: calc(100vh - var(--hlava) - 48px); width: 100%; }
   .detail:nth-child(even) .detail__foto { order: 2; }
   .detail:nth-child(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }

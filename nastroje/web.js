@@ -31,6 +31,29 @@ const O_NAS = [
  */
 const OBLASTI = [
   {
+    /* První a hlavní nabídka. Obrázky jsou hotové grafiky s textem, proto se ukazují celé, bez ořezu. */
+    id: 'rekonstrukce', nazev: 'Rekonstrukce, energetická řešení a dotace',
+    grafika: { prehled: 'assets/rekonstrukce-prehled.jpg', detail: 'assets/rekonstrukce-detail.jpg', sirka: 1672, vyska: 941 },
+    alt: 'Rodinný dům před rekonstrukcí a po ní: fotovoltaická elektrárna, zateplení fasády, nová okna a dveře, tepelné čerpadlo',
+    kratce: 'Zajišťujeme komplexní služby v oblasti rekonstrukcí, modernizace nemovitostí a energetických úspor. Pomáháme majitelům rodinných domů a bytů realizovat stavební úpravy, zvyšovat energetickou efektivitu a snižovat provozní náklady.',
+    titul: 'Rekonstrukce, energetická řešení a dotace',
+    uvod: ['Zajišťujeme komplexní služby v oblasti rekonstrukcí, modernizace nemovitostí a energetických úspor. Pomáháme majitelům rodinných domů a bytů realizovat stavební úpravy, zvyšovat energetickou efektivitu a snižovat provozní náklady.'],
+    kSeznamu: 'Naše služby zahrnují:',
+    seznam: [
+      'Rekonstrukce bytů a rodinných domů',
+      'Zateplení fasád a střech',
+      'Výměnu oken a vstupních dveří',
+      'Fotovoltaické elektrárny',
+      'Tepelná čerpadla a klimatizace',
+      'Vytápění a ohřev vody',
+      'Foukané izolace a další úsporná řešení'
+    ],
+    dalsi: {
+      titul: 'Dotační poradenství a podpora',
+      text: 'Součástí našich služeb je také pomoc s využitím dostupných dotačních programů na renovace a energeticky úsporná opatření. Pomůžeme vám zorientovat se v možnostech financování, prověřit vhodnost plánovaného projektu a zajistit koordinaci potřebných podkladů prostřednictvím odborných partnerů.'
+    }
+  },
+  {
     id: 'nemovitosti', nazev: 'Nemovitosti a správa objektů', foto: 'photo-1610286986642-057ece0c3656', alt: 'Bytový dům večer',
     kratce: 'Zajišťujeme služby spojené s péčí o nemovitosti a jejich každodenním provozem. Pomáháme vlastníkům, správcům budov, SVJ i firmám s organizací údržby, kontrolou objektů a zajištěním souvisejících služeb.',
     titul: 'Správa nemovitostí a údržba objektů',
@@ -223,10 +246,11 @@ function hlava() {
 }
 
 function uvod() {
+  const o = (id) => OBLASTI.find((x) => x.id === id);
   const snimky = [
-    [OBLASTI[0].foto, OBLASTI[0].alt, HESLO],
-    [OBLASTI[1].foto, OBLASTI[1].alt, SLOGAN],
-    [OBLASTI[6].foto, OBLASTI[6].alt, 'Praktická řešení na jednom místě.']
+    [o('nemovitosti').foto, o('nemovitosti').alt, HESLO],
+    [o('technicke').foto, o('technicke').alt, SLOGAN],
+    [o('polygrafie').foto, o('polygrafie').alt, 'Praktická řešení na jednom místě.']
   ];
   return `<section class="kino" aria-roledescription="carousel" aria-label="Úvod">
   <div class="kino__pas">${snimky.map(([id, alt, text], i) => `
@@ -253,8 +277,10 @@ function pas() {
 
 function dlazdice() {
   return `<ul class="dlazdice">${OBLASTI.map((o) => `
-    <li><a href="#${o.id}">
-      <img src="${foto(o.foto, 1100)}" alt="" width="1100" height="733" loading="lazy">
+    <li${o.grafika ? ' class="dlazdice__hlavni"' : ''}><a href="#${o.id}">
+      ${o.grafika
+        ? `<img src="${o.grafika.prehled}" alt="${o.alt}" width="${o.grafika.sirka}" height="${o.grafika.vyska}">`
+        : `<img src="${foto(o.foto, 1100)}" alt="" width="1100" height="733" loading="lazy">`}
       ${o.stitek ? `<span class="dlazdice__stitek">${o.stitek}</span>` : ''}
       <span class="dlazdice__telo">
         <span class="dlazdice__nazev">${o.nazev}</span>
@@ -275,7 +301,22 @@ function seznam(polozky) {
 }
 
 function detaily() {
-  return OBLASTI.map((o) => `
+  const akce = '<p class="detail__akce"><a class="tl tl--hlavni" href="#kontakt">Napište nám</a><a class="zpet" href="#sluzby">Zpět na přehled služeb <b aria-hidden="true">↑</b></a></p>';
+  return OBLASTI.map((o) => o.grafika ? `
+  <article class="detail detail--siroky" id="${o.id}" aria-labelledby="${o.id}-h">
+    <h3 id="${o.id}-h">${o.titul}</h3>
+    <figure class="detail__grafika"><img src="${o.grafika.detail}" alt="${o.alt}" width="${o.grafika.sirka}" height="${o.grafika.vyska}" loading="lazy"></figure>
+    <div class="detail__text">
+      ${o.uvod.map((p) => `<p>${p}</p>`).join('')}
+      <p class="detail__k-seznamu">${o.kSeznamu}</p>
+      ${seznam(o.seznam)}
+    </div>
+    <div class="detail__text detail__dalsi">
+      <h4>${o.dalsi.titul}</h4>
+      <p>${o.dalsi.text}</p>
+      ${akce}
+    </div>
+  </article>` : `
   <article class="detail" id="${o.id}" aria-labelledby="${o.id}-h">
     <figure class="detail__foto"><img src="${foto(o.foto, 1100)}" alt="${o.alt}" width="1100" height="733" loading="lazy"></figure>
     <div class="detail__text">
@@ -400,5 +441,11 @@ function pevneMezery(html) {
     .replace(/(květnu|květen) 2027/g, '$1&nbsp;2027').replace(/linky 155/g, 'linky&nbsp;155');
 }
 
-fs.writeFileSync(path.join(OUT, 'index.html'), pevneMezery(stranka()));
+/* Slovo „dotace“ v jakémkoli tvaru (dotace, dotační, dotačních…) se v textu stránky zvýrazní reflexní zelenou. */
+function zvyrazniDotace(html) {
+  return html.replace(/>([^<]+)</g, (cele, text) =>
+    '>' + text.replace(/dota[cč][a-zěščřžýáíéúůňťď]*/giu, '<mark class="dotace">$&</mark>') + '<');
+}
+
+fs.writeFileSync(path.join(OUT, 'index.html'), zvyrazniDotace(pevneMezery(stranka())));
 console.log('Hotovo: web/index.html');
